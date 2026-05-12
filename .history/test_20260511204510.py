@@ -1,0 +1,14 @@
+import numpy as np
+import pandas as pd
+import sys
+import os
+ 
+# ── Allow running this file directly from any directory ──────────────────────
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ 
+from Detection_outliers_multivariate.IsolationTreeNode import IsolationTreeNode
+from Detection_outliers_multivariate.IsolationTree import IsolationTree
+from IsolationForest import IsolationForest
+from LOF import LOF
+from gestion_valeurs_aberrantes import Detection_outliers_univariate
+ 

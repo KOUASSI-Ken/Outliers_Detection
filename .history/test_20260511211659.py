@@ -1,0 +1,80 @@
+import numpy as np
+import pandas as pd
+import sys
+import os
+ 
+# ── Allow running this file directly from any directory ──────────────────────
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ 
+from Detection_outliers_multivariate.IsolationTreeNode import IsolationTreeNode
+from Detection_outliers_multivariate.IsolationTree import IsolationTree
+from Detection_outliers_multivariate.IsolationForest import IsolationForest
+from Detection_outliers_multivariate.LOF import LOF
+from Detection_outliers_univariate.gestion_valeurs_aberrantes import Detection_outliers_univariate
+
+# in this file we will test each module in the code 
+def assert_equal(val, expected, msg):
+    if val == expected:
+        print(f"{msg}")
+    else:
+        print(f"❌ {msg} → got {val}, expected {expected}")
+
+def assert_true(cond, msg):
+    if cond: print(f" {msg}")
+    else:    print(f" {msg}")
+    
+    #we make a node and verify each attributes manually 
+    
+    
+node = IsolationTreeNode()
+print(node.left)       # must show  None
+print(node.right)      # must show  None
+print(node.feature)    # must show  None
+print(node.threshold)  # must show  None
+print(node.size)       # must show  0
+print(node.is_leaf)  #must show False 
+
+"""
+RESULTS :
+None
+None
+None
+None
+0
+False
+"""
+
+#We test the normalization function  _c(n) which estimates the number of remaining cuts for n points .
+tree = IsolationTree(max_depth=8)
+print(tree._c(1)) # must give 0   ; RESULTS :0
+print(tree._c(2))#must give 1 ; RESULTS : 1 
+print(tree._c(256)>0) #must give True  ; RESULTS: True
+print(tree._c(256) > tree._c(10)) # must give True . RESULTS : True
+
+
+#We test if the tree is built correctly and calculates consistent path lengths.
+
+np.random.seed(0)
+X = np.random.randn(50, 2)
+tree = IsolationTree(max_depth=8)
+tree.fit(X)
+
+print(tree.root is not None) #must display true to indicate that the root exists ; RESULTS : True
+
+pl = tree.path_length(X[0])
+print(type(pl)) # must display int or float for the pathb ; RESULTS :int 
+print(pl > 0)#must display true ; RESULTS : True 
+
+
+outlier = np.array([99.0, 99.0])
+inlier  = np.array([0.0, 0.0])
+print(tree.path_length(outlier)) # must be small 
+print(tree.path_length(inlier))
+
+
+
+
+
+
+    
+ 
